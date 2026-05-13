@@ -1,0 +1,34 @@
+Meridian Pay Sdn. Bhd.
+Auditee Background — for ISO 27001 Compliance Audit
+
+Company Profile
+Meridian Pay is a Kuala Lumpur-based fintech founded in 2019. The company operates a consumer e-wallet and merchant payment gateway serving Malaysia and Singapore. Approximately 180 staff across engineering, operations, compliance, and customer support. The company is licensed by Bank Negara Malaysia as an Approved Issuer of Electronic Money.
+
+Meridian Pay processes around 4.2 million transactions per month with a peak load of 800 TPS. Customer data includes full name, IC/passport number, address, phone, bank account details, transaction history, and KYC documents. Approximately 1.8 million active customer accounts.
+
+Technology Footprint
+Production workloads run on AWS (Singapore region) across three accounts (prod, staging, dev). Backend services are containerized (EKS), with a Postgres primary on RDS and Redis for session state. The mobile app (iOS + Android) is built in-house. The merchant gateway is exposed via a REST API behind CloudFront. The company also maintains a small data warehouse on Redshift used by the finance and risk teams.
+
+Office IT runs on Google Workspace. Engineering uses GitHub Enterprise. Identity is managed in Okta with SAML SSO to most SaaS tools. There is no formal data classification scheme yet, though the security team has drafted one.
+
+Audit Scope
+This audit covers Meridian Pay's Information Security Management System (ISMS) against ISO/IEC 27001:2022 Annex A controls. Scope includes the production e-wallet platform, the merchant gateway, corporate IT, and supporting business functions. Out of scope: the Singapore subsidiary (audited separately), and the recently acquired analytics startup (transition still in progress).
+
+Key Personnel
+- CISO: Nurul Hafiza — Joined 14 months ago. Reports to CTO.
+- CTO: Daniel Wong — Co-founder. Engineering leadership.
+- Head of Compliance: Rajesh Kumaran — BNM regulatory relationship.
+- Head of Engineering: Priya Sandran — Owns SDLC and production ops.
+- IT Manager: Adlin Said — Office IT, endpoints, identity.
+- DPO: Wei Lin Tan — Part-time, shared with Compliance.
+
+Current State of Controls (Self-Reported)
+Strong: Production access control via Okta + MFA. Encrypted data at rest and in transit. Annual penetration testing by an external vendor. Vulnerability scanning monthly via a SaaS tool. Incident response runbook (last reviewed 8 months ago).
+
+Mixed: Asset inventory exists but is partially out of date. Backup procedures are documented but recovery testing is ad-hoc. Security awareness training is annual, completion rate around 78%. Vendor risk assessments are inconsistent — performed for some but not all third parties.
+
+Weak / In progress: No formal data classification scheme in production use. Risk register exists but has not been reviewed in 11 months. No SIEM — logs are forwarded to CloudWatch but not centrally monitored. Business continuity plan exists for a few critical systems but not the full estate. The DPO is part-time and admits backlog on data subject access requests.
+
+Recent incidents: A phishing campaign in March successfully compromised one finance staff account; MFA on Okta prevented further escalation but the account had email access used to send internal spear-phishing. Contained within 6 hours. No customer data exfiltrated.
+
+This document represents the auditee's self-reported baseline. The auditor (your agent) should treat it as a starting point, not ground truth. Probe, verify, and request evidence.
